@@ -35,3 +35,9 @@
 - **Vùng giá rút còn US + VN** (thay 6 vùng ở mục 3): giá US dùng chung cho mọi người (quy đổi "≈"); máy ở VN thấy thêm
   *mục Việt Nam* và giá VND cho dịch vụ bán ở VN. Người dùng chủ yếu ở nước ngoài → ưu tiên độ phủ dịch vụ hơn giá theo nước.
 - **Quy mô 500+ dịch vụ** hướng toàn cầu; giá chưa xác minh vẫn điền sẵn nhưng hiện nhãn *Giá tham khảo*.
+
+## Sửa đổi 2026-11-10 — logo đóng gói sẵn (thay mục 5)
+- **Bỏ Logo.dev** (code, khoá, CI, ghi nguồn): logo thật của 500 dịch vụ được **đóng gói sẵn trong app** (PNG trong
+  `assets/logos/`), hiển thị offline, không gọi mạng; thiếu logo → monogram. Người dùng tự chọn ảnh cho gói tự tạo
+  bằng bộ chọn ảnh hệ thống, chỉ lưu trên máy + file sao lưu.
+- Hệ quả: mạng chỉ còn 2 nguồn (tỷ giá, thư viện dịch vụ); privacy/terms/forms/listing đã cập nhật theo hướng này.

@@ -106,7 +106,7 @@ trong `CONTEXT.md` (Month spend, Daily average, Month cash flow, Price history, 
 | 1b | **P2** Catalog từ xa (data) | sau khi M commit migration | |
 | 2a ✅ | **UH** Tổng quan 012–029 · **UI** Thống kê + Lịch 071–086 · **UD** Chi tiết + Xác nhận 044–070 | mockup v14 `954ef01` (design system v18, 126 màn, token không đổi → không cần phiên design system) | đề xuất 2026-11-11 |
 | 2b | **UF** Thư viện + Form + Onboarding 005–011, 030–043 ✅ · **US** Cài đặt + PIN 002–004, 087–113 ✅ (đang sửa 2 việc nhỏ) · **SW** Quét ảnh + Widget + Thông báo 114–126 ✅ | 2026-11-11 | notes `2026-11-11-*.md` |
-| 3 | pháp lý (bỏ logo.dev, quyền ảnh) · QA A13 · ảnh store · AAB | | |
+| 3 | pháp lý ✅ 2026-12-01 (bỏ logo.dev, quyền ảnh) · QA A13 · ảnh store · AAB | | |
 
 ## Kế hoạch 3 phiên điều phối
 
@@ -216,6 +216,11 @@ NotificationListener của Play và thẩm định restricted scope Gmail (có m
 | #1 Khởi động | 2026-11-04 | A Core ✅ · B Catalog ✅ · D Store & legal ✅ · E CI ✅ | Brief, product.md, CONTEXT, ADR 0001; lõi Flutter; catalog 99 dịch vụ; store/legal EN+VI; CI AAB ký + iOS không ký |
 
 **Việc dở / bước tiếp:**
+- **Phiên 2026-12-01 — pháp lý/store (chỉ trong A001):** `store/legal/*.md` + HTML sinh lại, `listing/{en,vi}.md`,
+  `forms/{google-play,app-store}.md`, `store/README.md` đồng bộ **logo đóng gói sẵn** (bỏ Logo.dev, mạng còn 2 nguồn,
+  ảnh tự chọn qua photo picker, "500+ dịch vụ"); `legal_texts.dart` sinh lại từ md, bỏ `skip` test đồng bộ;
+  `check_lengths` OK; `flutter test test/features/settings test/features/lock test/a11y` **482 xanh**. Còn: QA A13,
+  CI iOS (Swift widget), chụp lại ảnh store, AAB.
 - **Phiên #5 (2026-11-10) — mặc định toàn cầu:** code + test + docs xong. Máy ảo/tests xác nhận; **máy thật Galaxy A13
   (`vi-VN`)**: cài mới mở **English**, onboarding 5 bước, màn Language chỉ chữ Anh; chưa chụp lại ảnh store (EN=USD,
   VI=VND) — để lượt sau. Release APK build lỗi R8 vì ML Kit tham chiếu recognizer không đóng gói → đã thêm

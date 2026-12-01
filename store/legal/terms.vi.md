@@ -1,6 +1,6 @@
 # Điều khoản sử dụng Subnest
 
-**Cập nhật lần cuối:** 2026-11-06
+**Cập nhật lần cuối:** 2026-12-01
 
 Khi dùng **Subnest: Subscription Tracker** ("Subnest", "ứng dụng") do Phiotron ("chúng tôi") phát hành,
 bạn đồng ý với các điều khoản này. Nếu bạn tải ứng dụng từ Apple App Store, Thoả thuận cấp phép người dùng cuối
@@ -15,8 +15,7 @@ tiêu chuẩn (Standard EULA) của Apple cũng được áp dụng.
 3. **Dữ liệu và sao lưu.** Dữ liệu của bạn chỉ lưu trên thiết bị. Bạn tự chịu trách nhiệm sao lưu; chúng tôi không
    thể khôi phục dữ liệu bị mất, ví dụ khi gỡ ứng dụng hoặc đặt lại thiết bị.
 4. **Nhãn hiệu.** Tên và logo các dịch vụ hiển thị trong ứng dụng thuộc về chủ sở hữu tương ứng, chỉ dùng để nhận
-   diện dịch vụ. Subnest không liên kết với, không được bảo trợ hay xác nhận bởi các bên đó. Logos provided by
-   [Logo.dev](https://logo.dev).
+   diện dịch vụ. Subnest không liên kết với, không được bảo trợ hay xác nhận bởi các bên đó.
 5. **Không bảo đảm.** Ứng dụng được cung cấp "nguyên trạng", không kèm bảo đảm dưới bất kỳ hình thức nào, trong phạm
    vi pháp luật cho phép.
 6. **Giới hạn trách nhiệm.** Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về các khoản phí,

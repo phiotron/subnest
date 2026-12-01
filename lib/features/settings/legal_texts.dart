@@ -6,7 +6,7 @@ abstract final class LegalTexts {
   /// store/legal/privacy-policy.en.md
   static const String privacyEn = r'''# Subnest Privacy Policy
 
-**Last updated:** 2026-11-06
+**Last updated:** 2026-12-01
 
 This policy explains how the mobile app **Subnest: Subscription Tracker** ("Subnest", "the app") for Android
 and iOS handles your information. Subnest is published by Phiotron ("we", "us").
@@ -42,8 +42,9 @@ Google or Apple under their own terms and your device settings; we have no acces
 
 ## Internet access
 
-The app connects to the internet only to download three kinds of public information, described below. None of
-these requests contains your subscriptions, amounts, notes, settings, or any identifier created by the app, and
+The app connects to the internet only to download two kinds of public information: currency exchange rates and
+the service library, described below. Service logos are built into the app. None of these requests contains
+your subscriptions, amounts, notes, settings, or any identifier created by the app, and
 none of them needs an account. As with any connection on the internet, each server necessarily receives
 technical information such as your IP address and the time of the request; we do not receive it.
 
@@ -74,9 +75,6 @@ day, when you are online, and keeps the last copy on your device.
 The logos of the services in the library are **bundled inside the app**. Showing them needs no internet and
 sends nothing anywhere. If a service has no bundled logo, the app shows a tile with its initials instead.
 
-- The service library (names, plans, suggested prices) is a static file that Subnest downloads from GitHub
-  Pages (`phamphuongphuongnd.github.io`). The request carries no information about you or your subscriptions;
-  like any website, the host sees your IP address and the time of the request.
 - If you choose a picture as the icon of a custom subscription, you pick it with your system's photo picker.
   The app can read only the picture you choose. It is stored on your device and in the backup files you create,
   and is never uploaded.
@@ -147,7 +145,7 @@ Phiotron — email: phamphuongphuongnd@gmail.com
   /// store/legal/privacy-policy.vi.md
   static const String privacyVi = r'''# Chính sách quyền riêng tư của Subnest
 
-**Cập nhật lần cuối:** 2026-11-06
+**Cập nhật lần cuối:** 2026-12-01
 
 Chính sách này giải thích cách ứng dụng di động **Subnest: Subscription Tracker** ("Subnest", "ứng dụng") trên
 Android và iOS xử lý thông tin của bạn. Subnest do Phiotron ("chúng tôi") phát hành.
@@ -184,7 +182,8 @@ hoặc Apple quản lý theo điều khoản của họ và cài đặt trên m�
 
 ## Truy cập Internet
 
-Ứng dụng chỉ kết nối Internet để tải ba loại thông tin công khai, mô tả bên dưới. Không yêu cầu nào trong số đó
+Ứng dụng chỉ kết nối Internet để tải hai loại thông tin công khai: tỷ giá ngoại tệ và thư viện dịch vụ, mô tả
+bên dưới. Logo dịch vụ được đóng gói sẵn trong ứng dụng. Không yêu cầu nào trong số đó
 chứa các gói đăng ký, số tiền, ghi chú, cài đặt của bạn hay bất kỳ mã định danh nào do ứng dụng tạo ra, và không
 yêu cầu nào cần tài khoản. Như mọi kết nối Internet, máy chủ nhận yêu cầu tất yếu nhận được thông tin kỹ thuật như
 địa chỉ IP và thời điểm yêu cầu; chúng tôi không nhận được thông tin đó.
@@ -216,9 +215,6 @@ mạng, và giữ bản gần nhất trên thiết bị của bạn.
 Logo của các dịch vụ trong thư viện được **đóng gói sẵn trong ứng dụng**. Hiển thị chúng không cần Internet và không
 gửi gì đi đâu cả. Dịch vụ nào chưa có logo thì ứng dụng hiện ô chữ cái viết tắt thay thế.
 
-- Thư viện dịch vụ (tên, gói, giá gợi ý) là một file tĩnh mà Subnest tải từ GitHub Pages
-  (`phamphuongphuongnd.github.io`). Yêu cầu không mang thông tin nào về bạn hay các gói đăng ký của bạn; như mọi
-  trang web, máy chủ thấy địa chỉ IP và thời điểm yêu cầu.
 - Nếu bạn chọn một ảnh làm biểu tượng cho gói tự tạo, bạn chọn bằng bộ chọn ảnh của hệ thống. Ứng dụng chỉ đọc được
   ảnh bạn chọn. Ảnh được lưu trên thiết bị và trong các file sao lưu bạn tạo, không bao giờ được tải lên.
 - Tên và logo dịch vụ thuộc về chủ sở hữu tương ứng và chỉ hiển thị để nhận diện dịch vụ.
@@ -288,7 +284,7 @@ Phiotron — email: phamphuongphuongnd@gmail.com
   /// store/legal/terms.en.md
   static const String termsEn = r'''# Subnest Terms of Use
 
-**Last updated:** 2026-11-06
+**Last updated:** 2026-12-01
 
 By using **Subnest: Subscription Tracker** ("Subnest", "the app"), published by Phiotron ("we"), you
 agree to these terms. If you got the app from the Apple App Store, Apple's Standard Licensed Application End
@@ -319,7 +315,7 @@ Our [Privacy Policy](privacy-policy.en.html) explains how the app handles inform
   /// store/legal/terms.vi.md
   static const String termsVi = r'''# Điều khoản sử dụng Subnest
 
-**Cập nhật lần cuối:** 2026-11-06
+**Cập nhật lần cuối:** 2026-12-01
 
 Khi dùng **Subnest: Subscription Tracker** ("Subnest", "ứng dụng") do Phiotron ("chúng tôi") phát hành,
 bạn đồng ý với các điều khoản này. Nếu bạn tải ứng dụng từ Apple App Store, Thoả thuận cấp phép người dùng cuối

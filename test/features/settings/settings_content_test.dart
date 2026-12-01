@@ -19,9 +19,8 @@ void main() {
   setUpAll(initializeDateFormatting);
 
   group('bundled texts stay in sync with their sources', () {
-    // store/legal/*.md (the public pages) still describe Logo.dev; the release session (phase 3) updates
-    // them to the bundled-logo text and removes `skip`. Until then the in-app copy is ahead of them.
-    test('privacy policy and terms = store/legal/*.md', skip: 'store/legal not updated for bundled logos yet', () {
+    // store/legal/*.md is the public source; the in-app copy must match it (regenerate legal_texts.dart).
+    test('privacy policy and terms = store/legal/*.md', () {
       expect(_lf(LegalTexts.privacyEn), _read('store/legal/privacy-policy.en.md'));
       expect(_lf(LegalTexts.privacyVi), _read('store/legal/privacy-policy.vi.md'));
       expect(_lf(LegalTexts.termsEn), _read('store/legal/terms.en.md'));

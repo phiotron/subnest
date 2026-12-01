@@ -26,13 +26,13 @@ Gốc: `schemaVersion` = 4 · `version` (int, tăng mỗi lần dữ liệu đ�
 | `category` (11 giá trị) | ✔ | `status` `active`/`closed_to_new`/`discontinued` (lạ → `active`) | ✔ | `method` `aristocles`/`vn-parser`/`manual` | ✔ |
 | `color`, `monogram` (tile dự phòng) | ✔ | `cycle` `{unit: day/week/month/year, count}` | ✔ | `verifiedAt` + `source` (đi cùng nhau) | |
 | `market` `global`/`vn` = **Catalog section** | ✔ | `prices` `{US?, VN?}` | ✔ | | |
-| `logoDomain` (logo.dev) | ✔ | `members` (gói chia sẻ) | | | |
+| `logoDomain` (legacy — app dùng PNG đóng gói sẵn) | ✔ | `members` (gói chia sẻ) | | | |
 | `aliases` (chữ thường, có không dấu) | ✔ | `renamedFrom` | | | |
 | `cancelUrl`, `manageUrl` (https hoặc null) | ✔ | | | | |
 | `storeNames` (tên như trên trang gói Google Play/App Store) | | | | | |
 
-- **Region:** giá `US` dùng cho mọi người (quy đổi "≈" sang tiền tệ chính); giá `VN` chỉ dùng khi máy ở VN. Mục
-  *Việt Nam* (`market: "vn"`) chỉ hiện khi máy ở VN; dịch vụ `vn` có thể chỉ có giá VN.
+- **Region:** mặc định mở **US** (S-90); hai tab Chung/Việt Nam luôn hiện. Giá `US` dùng chung (quy đổi "≈" sang
+  tiền tệ chính); giá `VN` cho mục *Việt Nam* (`market: "vn"`); dịch vụ `vn` có thể chỉ có giá VN.
 - **Reference price (Giá tham khảo):** giá không có `verifiedAt`, hoặc `verifiedAt` cũ hơn `staleAfterDays` ngày →
   vẫn điền sẵn nhưng hiện chip "Giá tham khảo". Phần lớn dịch vụ thêm đợt C1 (2026-11-06) là giá tham khảo.
 - **`storeNames`** (tuỳ chọn): bộ quét ảnh (product.md §10.6) so khớp tên đọc được với `storeNames`, rồi `name`,
