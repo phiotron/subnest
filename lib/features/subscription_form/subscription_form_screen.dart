@@ -522,49 +522,55 @@ class _SubscriptionFormScreenState extends ConsumerState<SubscriptionFormScreen>
     final c = context.colors;
     final nameError = errors.contains(DraftError.nameEmpty);
     final display = _name.text.trim();
+    final canEditTile = _canUsePhoto(context);
+    final tile = ServiceTile(
+      name: display,
+      colorValue: d.colorValue,
+      iconText: d.iconText ?? (display.isEmpty ? '?' : null),
+      size: 56,
+      serviceId: d.serviceId,
+      logo: _photoImage(context),
+    );
+    final tileBox = SizedBox(
+      width: 64,
+      height: 64,
+      child: Stack(
+        children: [
+          tile,
+          if (canEditTile)
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  shape: BoxShape.circle,
+                  boxShadow: context.elevation.card,
+                  border: Border.all(color: c.line),
+                ),
+                child: Icon(_service == null ? LucideIcons.imagePlus : AppIcons.edit, size: 13, color: c.ink),
+              ),
+            ),
+        ],
+      ),
+    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          button: true,
-          label: l.subscriptionFormEditTile,
-          excludeSemantics: true,
-          onTap: _pickTile,
-          child: GestureDetector(
+        // A bundled logo always wins over colour/letters, so the sheet would be a no-op: no edit
+        // affordance. Custom services and Catalog services without a logo keep it.
+        if (canEditTile)
+          Semantics(
+            button: true,
+            label: l.subscriptionFormEditTile,
+            excludeSemantics: true,
             onTap: _pickTile,
-            child: SizedBox(
-              width: 64,
-              height: 64,
-              child: Stack(
-                children: [
-                  ServiceTile(
-                    name: display,
-                    colorValue: d.colorValue,
-                    iconText: d.iconText ?? (display.isEmpty ? '?' : null),
-                    size: 56,
-                    serviceId: d.serviceId,
-                    logo: _photoImage(context),
-                  ),
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        shape: BoxShape.circle,
-                        boxShadow: context.elevation.card,
-                        border: Border.all(color: c.line),
-                      ),
-                      child: Icon(_service == null ? LucideIcons.imagePlus : AppIcons.edit, size: 13, color: c.ink),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+            child: GestureDetector(onTap: _pickTile, child: tileBox),
+          )
+        else
+          tileBox,
         const SizedBox(width: AppSpace.s3),
         Expanded(
           child: Column(

@@ -192,6 +192,8 @@ Future<void> pumpAdd(
   Setup setup = const Setup(),
   double dpr = 2,
   List<Override> extraOverrides = const [],
+  /// Injects bundled logos (like the app's `AppLogoSource`); without one tiles show monograms.
+  ServiceLogoSource? logoSource,
 }) async {
   visited.clear();
   tester.view
@@ -201,30 +203,32 @@ Future<void> pumpAdd(
     ..viewPadding = FakeViewPadding(top: 47 * dpr, bottom: 34 * dpr);
   addTearDown(tester.view.reset);
   final router = _router(location);
+  Widget app = MaterialApp.router(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    darkTheme: AppTheme.dark(),
+    themeMode: setup.dark ? ThemeMode.dark : ThemeMode.light,
+    locale: Locale(setup.locale),
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    builder: (context, w) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(setup.textScale)),
+      child: w!,
+    ),
+    routerConfig: router,
+  );
+  if (logoSource != null) app = ServiceLogoScope(source: logoSource, child: app);
   await tester.pumpWidget(
     RepaintBoundary(
       key: shotKey,
       child: ProviderScope(
         overrides: [...f.overrides(), ...extraOverrides],
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(),
-          darkTheme: AppTheme.dark(),
-          themeMode: setup.dark ? ThemeMode.dark : ThemeMode.light,
-          locale: Locale(setup.locale),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (context, w) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(setup.textScale)),
-            child: w!,
-          ),
-          routerConfig: router,
-        ),
+        child: app,
       ),
     ),
   );

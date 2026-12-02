@@ -1,12 +1,34 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:subnest/core/widgets/service_tile_logo.dart';
 import 'package:subnest/core/widgets/widgets.dart';
 import 'package:subnest/data/organize_repository.dart';
 import 'package:subnest/domain/domain.dart';
 
 import '../catalog/add_harness.dart';
+
+/// A valid 8×8 PNG — enough for a tile to count as "having a logo".
+final Uint8List _fakePng = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGMQVHqHFTEMLQkABCxIQSPERjoAAAAASUVORK5CYII=',
+);
+
+/// Bundled logos for the given Catalog service ids (everything else = monogram).
+class _BundledLogos extends ChangeNotifier implements ServiceLogoSource {
+  _BundledLogos(this.ids);
+
+  final Set<String> ids;
+
+  @override
+  ImageProvider? serviceLogo(String serviceId) => ids.contains(serviceId) ? MemoryImage(_fakePng) : null;
+
+  @override
+  ImageProvider? customLogo(String fileName) => null;
+}
 
 Finder get _amount => find.descendant(of: find.byType(AmountField), matching: find.byType(TextField));
 Finder get _formList => find.byType(Scrollable).first;
@@ -213,6 +235,29 @@ void main() {
     final s = (await f.subs.all()).single;
     expect(s.iconText, '🎬');
     expect(s.colorValue, isNot(0xFFE50914));
+  });
+
+  addTest('S4 bundled logo: no Change tile affordance (the icon sheet would be a no-op)', (tester) async {
+    final f = await AddFixture.create();
+    final logos = _BundledLogos({'netflix'});
+    await pumpAdd(
+      tester,
+      f,
+      location: '/home',
+      push: '/subscription/new?service=netflix&plan=premium',
+      logoSource: logos,
+    );
+    // The tile shows the bundled logo, so colour/letters cannot change it: no pencil, no button.
+    expect(find.byType(ServiceTileLogo), findsOneWidget);
+    expect(find.bySemanticsLabel('Change tile'), findsNothing);
+    // Tapping the tile must not open the sheet either.
+    await tester.tap(find.byType(ServiceTile).first, warnIfMissed: false);
+    await settle(tester);
+    expect(find.text('Change icon'), findsNothing);
+
+    // A custom service (no Catalog id) keeps the affordance.
+    await pumpAdd(tester, f, location: '/home', push: '/subscription/new?name=Gym', logoSource: logos);
+    expect(find.bySemanticsLabel('Change tile'), findsOneWidget);
   });
 
   addTest('S4 currency sheet (png 25): USD shows ≈ conversion', (tester) async {
